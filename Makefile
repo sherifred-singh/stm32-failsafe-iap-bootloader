@@ -44,11 +44,9 @@ arm:
 	@echo "============================================================"
 	@echo " Cross-Compiling for STM32F446RE (ARM Cortex-M4)"
 	@echo "============================================================"
-	$(ARM_CC) $(ARM_CFLAGS) -c src/crc32.c -o /dev/null
-	$(ARM_CC) $(ARM_CFLAGS) -c src/flash_driver.c -o /dev/null
-	$(ARM_CC) $(ARM_CFLAGS) -c src/bootloader_core.c -o /dev/null
-	$(ARM_CC) $(ARM_CFLAGS) -c src/iap_protocol.c -o /dev/null
+	$(ARM_CC) $(ARM_CFLAGS) -c $(SRCS_CORE)
 	@echo "ARM Cortex-M4 cross-compilation syntax verified successfully."
+	rm -f *.o
 
 clean:
 	rm -f $(BIN_TEST) $(BIN_TEST).exe $(BIN_HOST) $(BIN_HOST).exe *.o *.iap.bin
